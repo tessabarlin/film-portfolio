@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tessa Barlin Film Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600&display=swap">
+<style>
+/* VOICE: a festival programme at dusk, calm and proud, letting the films and the people speak.
+   IDEA: four posters to watch from, then each film's festival wall, year and Instagram.
+   PICTURE: the posters themselves, large, with laurels drawn underneath like a festival wall.
+   COLOUR and TYPE: pure black page so the laurels sit on black; Avenir, wide-tracked capitals, as on tessabarlin.com.
+   LAYOUT: sticky name bar, four poster cards with watch links, one band per film (laurels in one row, year, link), contact. */
+:root{color-scheme:dark;
+  --bg:#000;--surface:#0d0d0d;--fg:#f2f2f0;--muted:#a6a6a1;--line:rgba(255,255,255,.14);
+  --gold:#c9a978;--gold-ink:#000;
+  --display:"Avenir Next","Avenir","Nunito Sans","Segoe UI",system-ui,sans-serif;--body:"Avenir Next","Avenir","Nunito Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:300 17px/1.6 var(--body);overflow-x:clip}
+.js .fade{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .fade.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none}}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
+.label{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:400}
+
+header.top{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px}
+.brand{text-decoration:none;line-height:1.3;flex:none}
+.brand b{display:block;font-weight:500;font-size:1.05rem;letter-spacing:.32em;text-transform:uppercase}
+.brand span{font-size:.72rem;letter-spacing:.12em;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 24px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:300}
+nav a{text-decoration:none;color:var(--fg);white-space:nowrap}nav a:hover{color:var(--gold)}
+@media (max-width:1100px){nav a:not(:last-child){display:none}}
+
+.hero{padding-block:clamp(34px,calc(var(--vh,1vh) * 7),72px) clamp(28px,4vw,48px)}
+.hero>.label,.hero h1{text-align:center}
+.hero h1{font-size:clamp(2rem,min(5.2vw,calc(var(--vh,1vh) * 8)),4.6rem);font-weight:500;letter-spacing:.22em;text-transform:uppercase;margin-top:4px}
+.hero .lede{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:60ch;margin-top:14px}
+.cards{--w:min(1560px,calc(100vw - 2*max(20px,3vw)),calc((calc(var(--vh,1vh) * 100) - 246px - calc(var(--vh,1vh) * 9.6) - min(5.2vw,calc(var(--vh,1vh) * 8)) * 1.1) / 1.5 * 4 + 66px));width:var(--w);margin-inline:calc((100% - var(--w))/2);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;margin-top:clamp(16px,calc(var(--vh,1vh) * 2.6),28px)}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-items:start;margin-bottom:20px}
+.card .poster{display:block;aspect-ratio:2/3;overflow:hidden;background:var(--surface)}
+.card .poster img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card .poster:hover img{transform:scale(1.03)}
+.card h3{font-size:clamp(1.05rem,1.45vw,1.3rem);font-weight:400;margin-top:10px}
+.card .role{color:var(--muted);font-size:.8rem;margin-top:3px;line-height:1.4;min-height:2.8em}
+.watchlink{display:inline-block;justify-self:start;margin-top:10px;color:var(--gold);text-decoration:none;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;font-weight:400;border-bottom:1px solid currentColor;padding-bottom:3px}
+.watchlink:hover{filter:brightness(1.15)}
+.pw{display:flex;align-items:baseline;gap:12px;margin-top:6px;font-size:.82rem;color:var(--muted)}
+.pw code{font:500 .92rem var(--body);color:var(--fg);user-select:all}
+.copy{all:unset;cursor:pointer;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-block:6px}
+.copy:hover{color:var(--gold)}
+
+section.film{padding-block:clamp(56px,8vw,100px) 0}
+.sec-head{text-align:center;margin-bottom:clamp(24px,4vw,40px)}
+.sec-head .yr{display:block;margin-top:10px;font-size:1rem;letter-spacing:.24em;color:var(--muted)}
+.sec-head h2{font-size:clamp(1.5rem,3.2vw,2.3rem);font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+.laurels{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.2vw,18px) 0;max-width:920px;margin-inline:auto}
+.laurel{flex:0 0 calc(100% / var(--per));max-width:190px;padding-inline:clamp(2px,.6vw,8px)}
+.laurel img{width:100%;height:auto;aspect-ratio:1735/1152;object-fit:contain;display:block}
+@media (max-width:760px){.laurel{flex-basis:calc(100% / 3)}}
+.info{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 32px;margin-top:20px;font-size:1rem;color:var(--muted)}
+.info b{font-weight:500;color:var(--fg);margin-left:8px}
+.info a{color:var(--gold);text-decoration:none;border-bottom:1px solid currentColor}
+.banner{position:relative;margin-inline:calc(50% - 50vw);height:clamp(260px,36vw,540px);overflow:hidden;margin-bottom:clamp(-112px,-6vw,-30px)}
+.banner img{width:100%;height:100%;object-fit:cover}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 12%,rgba(0,0,0,0) 32%,rgba(0,0,0,0) 72%,#000 100%),linear-gradient(to right,rgba(0,0,0,.25),rgba(0,0,0,0) 40%)}
+.banner + .sec-head{position:relative;z-index:1;margin-bottom:16px}
+.has-banner{padding-top:0!important}
+section.film{padding-bottom:clamp(40px,5vw,64px)}
+h3.cont{position:relative;z-index:1;text-align:center;font-size:clamp(1rem,1.6vw,1.2rem);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:14px 0 12px}
+
+.tiles{--w:min(1000px,calc(100vw - 2*max(20px,3vw)));width:var(--w);margin-inline:calc((100% - var(--w))/2);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+@media (max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{display:grid;gap:8px;text-decoration:none}
+.tile .frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,color-mix(in srgb,var(--gold) 28%,var(--surface)),var(--surface) 70%)}
+.tile .frame img{width:100%;height:100%;object-fit:cover}
+.tile .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;aspect-ratio:1;border-radius:50%;border:1px solid rgba(242,240,232,.85);display:grid;place-items:center;background:rgba(10,12,9,.35);transition:background .3s}
+.tile:hover .ring{background:var(--gold);border-color:var(--gold)}
+.tile .frame:has(img) .ring{opacity:0;transition:opacity .3s,background .3s}
+.tile:hover .frame .ring,.tile:focus-visible .frame .ring{opacity:1}
+.tile .ring svg{width:22px;margin-left:4px;fill:#f2f0e8}
+.tile .t{font-size:1.15rem;font-weight:400}
+.tile .s{font-size:.86rem;color:var(--muted);margin-top:-6px}
+
+.contact{border-top:1px solid var(--line);margin-top:clamp(64px,9vw,110px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px clamp(28px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,64px)}
+.contact img{aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:2px}
+.contact h2{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px}
+.contact .line{font-size:clamp(1.05rem,2vw,1.3rem);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.socials{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:.95rem}
+.socials a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.socials a:hover{color:var(--fg);border-color:var(--gold)}
+@media (max-width:640px){.contact .wrap{grid-template-columns:minmax(0,1fr)}.contact img{max-width:300px}}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:24px;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><b>Tessa Barlin</b><span>FILM PORTFOLIO</span></a>
+  <nav aria-label="Sections">
+    <a href="#beyond-the-fence">Beyond The Fence</a><a href="#fading-footprints">Fading Footprints</a><a href="#ancestry">Ancestry</a><a href="#water-dancers">The Water Dancers</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="hero wrap">
+    <div class="label fade">Documentary films</div>
+    <h1 class="fade">Tessa Barlin</h1>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div id="films"></div>
+
+
+  <section class="contact" id="contact"><div class="wrap fade">
+    <img src="img/tessa.jpg" alt="Portrait of Tessa Barlin" loading="lazy">
+    <div>
+      <div class="label">Get in touch</div>
+      <h2>Tessa Barlin</h2>
+      <div class="line"><span id="email">tessabarlinphoto@gmail.com</span><button class="copy" type="button" data-copy="email">Copy</button></div>
+      <div class="socials">
+        <a href="https://tessabarlin.com">Website</a><a href="https://vimeo.com/tessabarlin">Vimeo</a><a href="https://www.youtube.com/@tessa_wildlife">YouTube</a><a href="https://www.instagram.com/tessa_wildlife">Instagram</a><a href="https://www.linkedin.com/in/tessabarlin/">LinkedIn</a>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Tessa Barlin</span><span>Cape Town, South Africa</span></div></footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+try { if (window.self !== window.top) document.documentElement.style.setProperty('--vh', '9px'); } catch (e) { document.documentElement.style.setProperty('--vh', '9px'); }
+const FILMS = [
+  { id:"beyond-the-fence", title:"Beyond The Fence", year:"2019",
+    role:"Director, producer, cinematographer",
+    banner:"img/banner-beyond-the-fence.jpg", bannerPos:"center 30%",
+    poster:"img/poster-beyond-the-fence.jpg", url:"https://youtu.be/AadkSjNfoho", host:"YouTube", pw:"",
+    ig:"https://www.instagram.com/beyondthefencefilm/", igName:"@beyondthefencefilm",
+    laurels:[ ["Honourable mention","World Wildlife Day Film Showcase","2020"], ["Winner","Ireland Wildlife Film Festival","Best Short Film 2020"],
+      ["Winner","Global Impact Film Festival","Best Cinematography 2020"], ["Winner","Jozi Film Festival","2020"],
+      ["Nominee","Wildlife Film Festival Rotterdam","Newcomer Award 2020"], ["Official selection","Nature Environment Wildlife Filmmakers Congress","2019"], ["Official selection","Encounters","2020"],
+      ["Official selection","Wildlife Conservation Film Festival","2020"], ["Official selection","Ekotopfilm Envirofilm","2020"],
+      ["Official selection","Lady Wild Film Fest","2020"], ["Official selection","GRIFF","2020"], ["Official selection","SA Indie Film Fest","2020"] ],
+    more:true },
+  { id:"fading-footprints", title:"Fading Footprints", year:"2024",
+    role:"Director, producer · Nat Geo Storytelling Grant",
+    banner:"img/banner-fading-footprints-2.jpg", bannerPos:"center 70%",
+    poster:"img/poster-fading-footprints-laurels.jpg", url:"https://vimeo.com/892867886", host:"Vimeo", pw:"Juhoansi",
+    ig:"https://www.instagram.com/fadingfootprints_film/", igName:"@fadingfootprints_film",
+    laurels:[ ["Nominee","SAFTAs","Best Short Documentary"], ["Winner","Watch Africa Film Festival","2026"], ["Winner","Tulum World Environment Film Festival","Short Film"],
+      ["World premiere","Encounters","2024"], ["Official selection","Berlin Lift-Off Film Festival","2025"], ["Official selection","Constitution Hill Human Rights Film Festival","2025"],
+      ["Official selection","HACC","2025"], ["Official selection","International Film Fest Germany","2026"], ["Official selection","London PAFF","2025"],
+      ["Official selection","Luanda PAFF","2025"], ["Official selection","TAHRIFF","2025"] ] },
+  { id:"ancestry", title:"Ancestry", year:"2024",
+    role:"Director, editor · Nat Geo Meridian Grant",
+    banner:"img/banner-ancestry-final.jpg", bannerPos:"center 30%",
+    poster:"img/poster-ancestry.jpg", url:"https://www.youtube.com/watch?v=ViKpLpJjtIE", host:"YouTube", pw:"",
+    ig:"https://www.instagram.com/ancestry_documentary/", igName:"@ancestry_documentary",
+    laurels:[ ["World premiere","AFRIFF","2024"] ] },
+  { id:"water-dancers", title:"The Water Dancers", year:"2018",
+    role:"Cinematographer · SAFTA winner",
+    banner:"img/banner-water-dancers-1.jpg", bannerPos:"center 50%",
+    poster:"img/poster-water-dancers.jpg", url:"https://vimeo.com/1095952020", host:"Vimeo", pw:"dragonflies",
+    ig:"https://www.instagram.com/thewaterdancers/", igName:"@thewaterdancers",
+    laurels:[ ["Winner","13th Annual SAFTAs","Best Student Film"], ["Official selection","Durban International Film Festival","2018"],
+      ["Official selection","Jozi Film Festival","2018"], ["Official selection","Science Film Festival","2018"],
+      ["Official selection","International Green Film Festival","2018"], ["Official selection","CTIF M&F","2018"],
+      ["Official selection","RapidLion","2019"] ] }
+];
+const WSO = [
+  { title:"Sashwa: River of Stars", note:"Short documentary · 2026", url:"https://youtu.be/PNqUk4IAklk", still:"img/still-sashwa.jpg" },
+  { title:"Canon × Wild Shots Outreach", note:"Brand film · 2025", url:"https://youtu.be/3FxnbolMBkk", still:"img/still-canon.jpg" },
+  { title:"Lowepro × Wild Shots Outreach", note:"Product campaign · 2023", url:"https://youtu.be/XKWWZ8X1tZY", still:"img/still-lowepro.jpg" }
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const laurel = (fid) => ([top, main, sub], i) =>
+  `<div class="laurel"><img src="img/laurels/${fid}-${i}.png" alt="${esc(top + ": " + main + (sub ? ", " + sub : ""))}" loading="lazy"></div>`;
+
+document.getElementById("cards").innerHTML = FILMS.map(f => `
+<article class="card fade">
+  <a class="poster" href="${esc(f.url)}" aria-label="Watch ${esc(f.title)} on ${esc(f.host)}"><img src="${esc(f.poster)}" alt="${esc(f.title)} poster"></a>
+  <h3>${esc(f.title)}</h3>
+  <p class="role">${esc(f.role)}</p>
+  <a class="watchlink" href="${esc(f.url)}">Watch on ${esc(f.host)}</a>
+  ${f.pw ? `<div class="pw">Password <code id="pw-${f.id}">${esc(f.pw)}</code><button class="copy" type="button" data-copy="pw-${f.id}">Copy</button></div>` : ""}
+</article>`).join("");
+
+const tiles = () => `<h3 class="cont fade">Continued Work</h3><div class="tiles fade">${WSO.map(v => `
+<a class="tile" href="${esc(v.url)}">
+  <div class="frame">${v.still ? `<img src="${esc(v.still)}" alt="" loading="lazy">` : ""}<div class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></div></div>
+  <div class="t">${esc(v.title)}</div><div class="s">${esc(v.note)} · Watch on YouTube</div>
+</a>`).join("")}</div>`;
+
+document.getElementById("films").innerHTML = FILMS.map(f => `
+<section class="film${f.banner ? " has-banner" : ""}" id="${f.id}"><div class="wrap">
+  ${f.banner ? `<div class="banner fade"><img src="${esc(f.banner)}" alt="" style="object-position:${f.bannerPos || "center"}" loading="lazy"></div>` : ""}
+  <div class="sec-head fade"><h2>${esc(f.title)}</h2><span class="yr">${esc(f.year)}</span></div>
+  ${f.more ? tiles() : ""}
+  <div class="laurels fade" style="--per:${Math.ceil(f.laurels.length / 2)}${f.more ? ";margin-top:clamp(40px,6vw,64px)" : ""}">${f.laurels.map(laurel(f.id)).join("")}</div>
+  <div class="info fade"><span>Instagram <a href="${esc(f.ig)}">${esc(f.igName)}</a></span></div>
+</div></section>`).join("");
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+document.querySelectorAll('.fade').forEach((el, i) => { if (io) io.observe(el); else el.classList.add('in'); });
+document.querySelectorAll('.cards .card').forEach((c, i) => c.style.transitionDelay = (i * 120) + 'ms');
+
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const el = document.getElementById(b.dataset.copy), old = b.textContent;
+  try { await navigator.clipboard.writeText(el.textContent.trim()); b.textContent = "Copied"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Selected"; }
+  setTimeout(() => b.textContent = old, 2000);
+}));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+  const t = document.getElementById(a.getAttribute("href").slice(1));
+  if (!t) return; e.preventDefault();
+  t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}));
+}
+</script>
+</body>
+</html>
